@@ -3,23 +3,20 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import {
-  Flame,
   MessageCircle,
   Plus,
   Sparkles,
   UtensilsCrossed,
 } from 'lucide-react';
-import type { PackSize, Product, SpiceLevel } from '@/types/product';
+import type { PackSize, Product } from '@/types/product';
 import { WHATSAPP_NUMBER } from '@/lib/supabase';
 import {
   translateCategory,
   translatePackSize,
-  translateSpiceLevel,
   useLanguage,
 } from '@/lib/i18n';
 
 const PACK_SIZES: PackSize[] = ['250g', '500g', '1kg', 'Bulk'];
-const SPICE_LEVELS: SpiceLevel[] = ['Mild', 'Medium', 'Spicy'];
 
 export function getUnitPrice(product: Product, size: PackSize): number | null {
   switch (size) {
@@ -52,7 +49,6 @@ interface ProductCardProps {
   onAddToBag: (
     product: Product,
     size: PackSize,
-    spice: SpiceLevel | 'Classic',
     unitPrice: number | null
   ) => void;
 }
@@ -60,13 +56,9 @@ interface ProductCardProps {
 export function ProductCard({ product, onAddToBag }: ProductCardProps) {
   const { lang, t } = useLanguage();
   const [selectedSize, setSelectedSize] = useState<PackSize>('500g');
-  const [selectedSpice, setSelectedSpice] = useState<SpiceLevel>('Medium');
   const [imgFailed, setImgFailed] = useState(false);
 
   const unitPrice = getUnitPrice(product, selectedSize);
-  const spiceChoice: SpiceLevel | 'Classic' = product.spice_customizable
-    ? selectedSpice
-    : 'Classic';
 
   const priceDisplay =
     unitPrice !== null ? formatInr(unitPrice) : t.storefront.customBulkQuote;
@@ -75,7 +67,6 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
     `Hello Ikshwak Pickles! I'd like to order:`,
     `• Product: ${product.name}`,
     `• Pack Size: ${selectedSize}`,
-    ...(product.spice_customizable ? [`• Spice Level: ${selectedSpice}`] : []),
     `• Price: ${unitPrice !== null ? formatInr(unitPrice) : 'Custom Bulk Quote'}`,
   ].join('\n');
 
@@ -200,45 +191,12 @@ export function ProductCard({ product, onAddToBag }: ProductCardProps) {
           </div>
         </div>
 
-        {/* Spice Level Selector (when customizable) */}
-        {product.spice_customizable ? (
-          <div className="mt-4">
-            <div className="mb-2 flex items-center gap-1.5">
-              <Flame className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <span className="text-xs font-medium uppercase tracking-wider text-[#B8ADA0]">
-                {t.storefront.spiceLevelLabel}
-              </span>
-            </div>
-            <div className="grid grid-cols-3 gap-2">
-              {SPICE_LEVELS.map((spice) => {
-                const active = selectedSpice === spice;
-                return (
-                  <button
-                    key={spice}
-                    type="button"
-                    onClick={() => setSelectedSpice(spice)}
-                    className={`min-h-[40px] rounded-lg border px-2 py-2 text-xs font-semibold transition-all ${
-                      active
-                        ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#F3D578] shadow-[0_0_0_1px_rgba(212,175,55,0.3)]'
-                        : 'border-[#D4AF37]/20 bg-[#120E0B] text-[#CFC4B4] hover:border-[#D4AF37]/45 hover:text-[#F7F2E9]'
-                    }`}
-                  >
-                    {translateSpiceLevel(spice, lang)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : null}
-
         {/* Action Buttons */}
         <div className="mt-auto pt-6">
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <button
               type="button"
-              onClick={() =>
-                onAddToBag(product, selectedSize, spiceChoice, unitPrice)
-              }
+              onClick={() => onAddToBag(product, selectedSize, unitPrice)}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/45 bg-[#231B15] px-4 py-2.5 text-sm font-semibold text-[#F7F2E9] transition-colors hover:border-[#D4AF37] hover:bg-[#2D221A] active:scale-[0.99]"
             >
               <Plus className="h-4 w-4 text-[#D4AF37]" />

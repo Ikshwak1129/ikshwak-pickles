@@ -6,7 +6,6 @@ import Link from 'next/link';
 import {
   ArrowDown,
   ChefHat,
-  Flame,
   Lock,
   MapPin,
   MessageCircle,
@@ -15,7 +14,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from 'lucide-react';
-import type { BagItem, PackSize, Product, SpiceLevel } from '@/types/product';
+import type { BagItem, PackSize, Product } from '@/types/product';
 import {
   DISPLAY_PHONE,
   FALLBACK_PRODUCTS,
@@ -102,10 +101,9 @@ export default function HomePage() {
   function handleAddToBag(
     product: Product,
     size: PackSize,
-    spice: SpiceLevel | 'Classic',
     unitPrice: number | null
   ) {
-    const key = `${product.id}__${size}__${spice}`;
+    const key = `${product.id}-${size}`;
     setBagItems((prev) => {
       const existing = prev.find((item) => item.key === key);
       if (existing) {
@@ -113,7 +111,7 @@ export default function HomePage() {
           item.key === key ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      return [...prev, { key, product, size, spice, unitPrice, quantity: 1 }];
+      return [...prev, { key, product, size, unitPrice, quantity: 1 }];
     });
     setBagOpen(true);
   }
@@ -138,11 +136,6 @@ export default function HomePage() {
       title: s.pillars.madeFreshTitle,
       description: s.pillars.madeFreshDesc,
       icon: ChefHat,
-    },
-    {
-      title: s.pillars.customSpiceTitle,
-      description: s.pillars.customSpiceDesc,
-      icon: Flame,
     },
     {
       title: s.pillars.zeroPreservativesTitle,
@@ -252,9 +245,9 @@ export default function HomePage() {
                 {s.heroPill}
               </div>
 
-              <h1 className="mt-6 font-serif text-[2.5rem] font-bold leading-[1.12] tracking-tight text-[#F7F2E9] sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 font-serif text-[2.5rem] font-bold leading-[1.14] tracking-tight text-[#F7F2E9] sm:text-5xl lg:text-6xl">
                 {s.heroHeadlineStart}{' '}
-                <span className="text-[#D4AF37] italic">
+                <span className="block text-[#D4AF37] italic sm:inline">
                   {s.heroHeadlineAccent}
                 </span>
               </h1>
@@ -265,10 +258,6 @@ export default function HomePage() {
 
               {/* Highlight Badges */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/25 bg-[#181310] px-3.5 py-1.5 text-xs font-medium text-[#F7F2E9]">
-                  <Flame className="h-3.5 w-3.5 text-[#D4AF37]" />
-                  {s.badgeSpice}
-                </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/25 bg-[#181310] px-3.5 py-1.5 text-xs font-medium text-[#F7F2E9]">
                   <ShieldCheck className="h-3.5 w-3.5 text-[#D4AF37]" />
                   {s.badgePreservatives}
@@ -396,7 +385,7 @@ export default function HomePage() {
               </h2>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
               {pillars.map((pillar) => {
                 const Icon = pillar.icon;
                 return (

@@ -5,11 +5,7 @@ import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react
 import type { BagItem } from '@/types/product';
 import { WHATSAPP_NUMBER } from '@/lib/supabase';
 import { formatInr } from '@/components/ProductCard';
-import {
-  translatePackSize,
-  translateSpiceLevel,
-  useLanguage,
-} from '@/lib/i18n';
+import { translatePackSize, useLanguage } from '@/lib/i18n';
 
 interface InquiryBagDrawerProps {
   open: boolean;
@@ -49,15 +45,11 @@ export function InquiryBagDrawer({
   const hasBulkItems = items.some((item) => item.unitPrice === null);
 
   const formattedLines = items.map((item, idx) => {
-    const spiceSuffix =
-      item.product.spice_customizable && item.spice !== 'Classic'
-        ? ` | Spice: ${item.spice}`
-        : '';
     const linePrice =
       item.unitPrice !== null
         ? formatInr(item.unitPrice * item.quantity)
         : 'Custom Bulk Quote';
-    return `${idx + 1}. ${item.product.name} (${item.size}${spiceSuffix}) x ${item.quantity} — ${linePrice}`;
+    return `${idx + 1}. ${item.product.name} (${item.size}) x ${item.quantity} — ${linePrice}`;
   });
 
   const summaryFooter =
@@ -182,12 +174,6 @@ export function InquiryBagDrawer({
                           <span className="rounded-md border border-[#D4AF37]/25 bg-[#120E0B] px-2 py-0.5 text-[#F3D578]">
                             {translatePackSize(item.size, lang)}
                           </span>
-                          {item.product.spice_customizable ? (
-                            <span className="rounded-md border border-[#D4AF37]/20 bg-[#120E0B] px-2 py-0.5">
-                              {bag.spicePrefix}:{' '}
-                              {translateSpiceLevel(item.spice, lang)}
-                            </span>
-                          ) : null}
                         </div>
                       </div>
                       <span className="shrink-0 font-serif text-base font-bold tabular-nums text-[#D4AF37]">
@@ -211,7 +197,7 @@ export function InquiryBagDrawer({
                         >
                           <Minus className="h-3.5 w-3.5" />
                         </button>
-                        <span className="min-w-[2rem] text-center text-sm font-semibold text-[#F7F2E9]">
+                        <span className="min-w-[2rem] text-center text-sm font-semibold tabular-nums text-[#F7F2E9]">
                           {item.quantity}
                         </span>
                         <button

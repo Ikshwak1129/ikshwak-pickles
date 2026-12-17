@@ -204,7 +204,7 @@ export default function AdminPage() {
           price_500g: formData.price_500g,
           price_1kg: formData.price_1kg,
           badge: formData.badge,
-          spice_customizable: formData.spice_customizable,
+          spice_customizable: false,
           in_stock: true,
           image_url: imageUrl,
         })
@@ -302,7 +302,6 @@ export default function AdminPage() {
           price_500g: formData.price_500g,
           price_1kg: formData.price_1kg,
           badge: formData.badge,
-          spice_customizable: formData.spice_customizable,
           image_url: nextImageUrl,
         })
         .eq('id', product.id)

@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { PackSize, SpiceLevel } from '@/types/product';
+import type { PackSize } from '@/types/product';
 
 export type Language = 'en' | 'te';
 
@@ -20,10 +20,9 @@ const CATEGORY_TRANSLATIONS_TE: Record<string, string> = {
   'Mutton Pickle': 'మటన్ పచ్చడి',
   'Seafood Pickles': 'సీఫుడ్ పచ్చళ్ళు',
   'Veg Pickles': 'వెజ్ పచ్చళ్ళు',
-  'Pastes & Essentials': 'పేస్ట్‌లు & నిత్యావసరాలు',
+  Pastes: 'పేస్ట్‌లు',
   Others: 'ఇతరాలు',
   'Non-Veg Pickles': 'నాన్-వెజ్ పచ్చళ్ళు',
-  'Kitchen Pastes': 'వంటగది పేస్ట్‌లు',
 };
 
 export function translateCategory(category: string, lang: Language): string {
@@ -35,23 +34,6 @@ export function translateCategory(category: string, lang: Language): string {
 export function translatePackSize(size: PackSize, lang: Language): string {
   if (lang === 'te' && size === 'Bulk') return 'బల్క్';
   return size;
-}
-
-export function translateSpiceLevel(
-  spice: SpiceLevel | 'Classic',
-  lang: Language
-): string {
-  if (lang === 'en') return spice;
-  switch (spice) {
-    case 'Mild':
-      return 'తక్కువ కారం';
-    case 'Medium':
-      return 'మధ్యస్థం';
-    case 'Spicy':
-      return 'ఎక్కువ కారం';
-    case 'Classic':
-      return 'సంప్రదాయ రుచి';
-  }
 }
 
 export interface TranslationDictionary {
@@ -68,7 +50,6 @@ export interface TranslationDictionary {
     heroHeadlineStart: string;
     heroHeadlineAccent: string;
     heroDescription: string;
-    badgeSpice: string;
     badgePreservatives: string;
     badgeBulk: string;
     exploreMenuCta: string;
@@ -86,7 +67,6 @@ export interface TranslationDictionary {
     quoteLabel: string;
     customBulkQuote: string;
     packSizeLabel: string;
-    spiceLevelLabel: string;
     addToBag: string;
     orderOnWhatsapp: string;
     promiseEyebrow: string;
@@ -94,8 +74,6 @@ export interface TranslationDictionary {
     pillars: {
       madeFreshTitle: string;
       madeFreshDesc: string;
-      customSpiceTitle: string;
-      customSpiceDesc: string;
       zeroPreservativesTitle: string;
       zeroPreservativesDesc: string;
       hygieneTitle: string;
@@ -112,7 +90,6 @@ export interface TranslationDictionary {
       clear: string;
       emptyTitle: string;
       emptyDesc: string;
-      spicePrefix: string;
       eachLabel: string;
       bulkNoteShort: string;
       estimatedTotal: string;
@@ -153,7 +130,6 @@ export interface TranslationDictionary {
       price1kgLabel: string;
       badgeLabel: string;
       badgeDefault: string;
-      allowSpiceLabel: string;
       photoLabel: string;
       replacePhotoLabel: string;
       selectedLabel: string;
@@ -174,8 +150,6 @@ export interface TranslationDictionary {
     noProductsDbHint: string;
     noProductsMatchHint: string;
     noPhoto: string;
-    spiceCustomizableTag: string;
-    fixedRecipeTag: string;
     availableFresh: string;
     soldOut: string;
     edit: string;
@@ -203,11 +177,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inquiryBag: 'Inquiry Bag',
       whatsappShort: 'WhatsApp',
       heroPill: 'MADE FRESH ON ORDER • HYDERABAD, TELANGANA',
-      heroHeadlineStart: 'Authentic Homemade Pickles,',
-      heroHeadlineAccent: 'Just the way you want it.',
+      heroHeadlineStart: 'Authentic Homemade',
+      heroHeadlineAccent: 'Pickles & Pure Pastes',
       heroDescription:
-        'Small-batch artisanal Telugu non-veg pickles and pure kitchen pastes handcrafted with stone-ground spices, cold-pressed oil, and uncompromising home hygiene.',
-      badgeSpice: 'Choose Spice: Mild / Medium / Spicy',
+        'Small-batch artisanal Telugu non-veg pickles and pure kitchen pastes crafted with authentic family recipes and uncompromising home hygiene.',
       badgePreservatives: 'Zero Preservatives & No Artificial Colors',
       badgeBulk: 'Bulk & Retail Orders Available',
       exploreMenuCta: 'Explore Menu & Prices',
@@ -215,7 +188,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       menuEyebrow: 'Fresh Batch Menu',
       menuHeading: 'Artisanal Pickles & Pure Pastes',
       menuSubheading:
-        'Select your jar size and spice preference below, then add to your Inquiry Bag or order directly on WhatsApp.',
+        'Select your jar size below, then add to your Inquiry Bag or order directly on WhatsApp.',
       categoryAll: 'All',
       emptyCategoryTitle: 'No items found in this category yet.',
       emptyCategoryDesc:
@@ -227,7 +200,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       quoteLabel: 'Quote',
       customBulkQuote: 'Custom Bulk Quote',
       packSizeLabel: 'Pack Size',
-      spiceLevelLabel: 'Spice Level',
       addToBag: 'Add to Bag',
       orderOnWhatsapp: 'Order on WhatsApp',
       promiseEyebrow: 'The Ikshwak Standard',
@@ -236,15 +208,12 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         madeFreshTitle: 'Made Fresh on Order',
         madeFreshDesc:
           'Every jar is slow-cooked only after your order is confirmed — never warehoused or sitting on dusty retail shelves.',
-        customSpiceTitle: 'Custom Spice Levels',
-        customSpiceDesc:
-          'Tailored to your family table: choose Mild, Medium, or fiery Telugu-style Spicy for every non-veg pickle batch.',
         zeroPreservativesTitle: 'Zero Preservatives',
         zeroPreservativesDesc:
-          'No artificial colors, chemical stabilizers, or synthetic taste enhancers — preserved naturally with pure oils and spices.',
+          'No artificial colors, chemical stabilizers, or synthetic taste enhancers — preserved naturally with pure oils and homemade masalas.',
         hygieneTitle: 'Hygiene & Care',
         hygieneDesc:
-          'Prepared in a dedicated artisanal kitchen in Hyderabad using hand-cleaned cuts, roasted spices, and sealed food-grade jars.',
+          'Prepared in a dedicated artisanal kitchen in Hyderabad using hand-cleaned cuts, roasted ingredients, and sealed food-grade jars.',
       },
       footerLocation: 'Hyderabad, Telangana • Bulk & Retail Orders Available',
       footerWhatsappOrder: 'Order on WhatsApp',
@@ -257,8 +226,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         clear: 'Clear',
         emptyTitle: 'Your inquiry bag is empty',
         emptyDesc:
-          'Pick your preferred jar sizes and spice levels from the menu to send one combined order on WhatsApp.',
-        spicePrefix: 'Spice',
+          'Pick your preferred jar sizes from the menu to send one combined order on WhatsApp.',
         eachLabel: 'each',
         bulkNoteShort: 'Quote confirmed on WhatsApp',
         estimatedTotal: 'Estimated Total',
@@ -303,7 +271,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         price1kgLabel: '1kg Price (₹) *',
         badgeLabel: 'Highlight Badge',
         badgeDefault: 'Made Fresh on Order',
-        allowSpiceLabel: 'Allow Spice Selection (Mild / Medium / Spicy)',
         photoLabel: 'Product Photo',
         replacePhotoLabel: 'Replace Product Photo (Optional)',
         selectedLabel: 'Selected:',
@@ -328,8 +295,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noProductsMatchHint:
         'Try clearing your search term or selecting "All" categories.',
       noPhoto: 'No Photo',
-      spiceCustomizableTag: 'Spice: Mild / Med / Spicy',
-      fixedRecipeTag: 'Fixed Recipe',
       availableFresh: 'Available Fresh',
       soldOut: 'Sold Out',
       edit: 'Edit',
@@ -355,11 +320,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       inquiryBag: 'ఆర్డర్ బ్యాగ్',
       whatsappShort: 'వాట్సాప్',
       heroPill: 'ఆర్డర్‌పై తాజాగా తయారీ • హైదరాబాద్, తెలంగాణ',
-      heroHeadlineStart: 'అసలైన ఇంటి పచ్చళ్ళు,',
-      heroHeadlineAccent: 'మీరు కోరుకున్న రుచిలో.',
+      heroHeadlineStart: 'అసలైన ఇంటి',
+      heroHeadlineAccent: 'పచ్చళ్ళు & స్వచ్ఛమైన పేస్ట్‌లు',
       heroDescription:
-        'సంప్రదాయ తెలుగు నాన్-వెజ్ పచ్చళ్ళు మరియు స్వచ్ఛమైన వంటగది పేస్ట్‌లు — రోట్లో దంచిన మసాలాలు, గానుగ నూనె మరియు పూర్తి ఇంటి శుభ్రతతో తాజాగా తయారు చేయబడతాయి.',
-      badgeSpice: 'కారం ఎంపిక: తక్కువ / మధ్యస్థం / ఎక్కువ',
+        'సంప్రదాయ తెలుగు నాన్-వెజ్ పచ్చళ్ళు మరియు స్వచ్ఛమైన వంటగది పేస్ట్‌లు — అసలైన ఇంటి రుచి మరియు పూర్తి ఇంటి శుభ్రతతో తాజాగా తయారు చేయబడతాయి.',
       badgePreservatives: 'ప్రిజర్వేటివ్స్ & కృత్రిమ రంగులు లేవు',
       badgeBulk: 'బల్క్ & రిటైల్ ఆర్డర్లు అందుబాటులో ఉన్నాయి',
       exploreMenuCta: 'మెనూ & ధరలు చూడండి',
@@ -367,7 +331,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       menuEyebrow: 'తాజా బ్యాచ్ మెనూ',
       menuHeading: 'సంప్రదాయ పచ్చళ్ళు & స్వచ్ఛమైన పేస్ట్‌లు',
       menuSubheading:
-        'మీకు కావలసిన ప్యాక్ సైజు మరియు కారం స్థాయిని ఎంచుకుని ఆర్డర్ బ్యాగ్‌లో వేయండి లేదా నేరుగా వాట్సాప్‌లో ఆర్డర్ చేయండి.',
+        'మీకు కావలసిన ప్యాక్ సైజును ఎంచుకుని ఆర్డర్ బ్యాగ్‌లో వేయండి లేదా నేరుగా వాట్సాప్‌లో ఆర్డర్ చేయండి.',
       categoryAll: 'అన్నీ',
       emptyCategoryTitle: 'ఈ వర్గంలో ఇంకా రకాలు లేవు.',
       emptyCategoryDesc:
@@ -379,7 +343,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       quoteLabel: 'ధర',
       customBulkQuote: 'బల్క్ ధర కోసం సంప్రదించండి',
       packSizeLabel: 'ప్యాక్ పరిమాణం',
-      spiceLevelLabel: 'కారం స్థాయి',
       addToBag: 'బ్యాగ్‌లో వేయండి',
       orderOnWhatsapp: 'వాట్సాప్‌లో ఆర్డర్ చేయండి',
       promiseEyebrow: 'ఇక్ష్వాక్ నాణ్యత ప్రమాణం',
@@ -388,9 +351,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         madeFreshTitle: 'ఆర్డర్‌పై తాజాగా తయారీ',
         madeFreshDesc:
           'మీ ఆర్డర్ నిర్ధారించిన తర్వాతే ప్రతి బ్యాచ్ తాజాగా వండుతాము — నిల్వ ఉంచిన పాత పచ్చళ్ళు ఎప్పటికీ ఇవ్వము.',
-        customSpiceTitle: 'మీ రుచికి తగ్గ కారం',
-        customSpiceDesc:
-          'మీ ఇంటి రుచికి అనుగుణంగా ప్రతి నాన్-వెజ్ పచ్చడిలో తక్కువ, మధ్యస్థం లేదా ఎక్కువ కారం ఎంచుకోవచ్చు.',
         zeroPreservativesTitle: 'ప్రిజర్వేటివ్స్ లేవు',
         zeroPreservativesDesc:
           'కృత్రిమ రంగులు, రసాయనాలు లేవు — స్వచ్ఛమైన నూనెలు మరియు సంప్రదాయ మసాలాలతోనే సహజంగా నిల్వ ఉంటుంది.',
@@ -409,8 +369,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         clear: 'ఖాళీ చేయండి',
         emptyTitle: 'మీ ఆర్డర్ బ్యాగ్ ఖాళీగా ఉంది',
         emptyDesc:
-          'మెనూ నుండి మీకు నచ్చిన ప్యాక్ సైజులు మరియు కారం స్థాయిలను ఎంచుకుని ఒకేసారి వాట్సాప్‌లో ఆర్డర్ పంపండి.',
-        spicePrefix: 'కారం',
+          'మెనూ నుండి మీకు నచ్చిన ప్యాక్ సైజులను ఎంచుకుని ఒకేసారి వాట్సాప్‌లో ఆర్డర్ పంపండి.',
         eachLabel: 'ఒక్కోటి',
         bulkNoteShort: 'బల్క్ ధర వాట్సాప్‌లో తెలియజేస్తాము',
         estimatedTotal: 'అంచనా మొత్తం',
@@ -454,7 +413,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         price1kgLabel: '1కేజీ ధర (₹) *',
         badgeLabel: 'ప్రత్యేక బ్యాడ్జ్',
         badgeDefault: 'Made Fresh on Order',
-        allowSpiceLabel: 'కారం స్థాయి ఎంపిక (తక్కువ / మధ్యస్థం / ఎక్కువ)',
         photoLabel: 'ఫోటో ఎంచుకోండి',
         replacePhotoLabel: 'కొత్త ఫోటో మార్చండి (ఐచ్ఛికం)',
         selectedLabel: 'ఎంచుకున్నది:',
@@ -478,8 +436,6 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       noProductsMatchHint:
         'వెతుకులాట క్లియర్ చేయండి లేదా "అన్నీ" వర్గాన్ని ఎంచుకోండి.',
       noPhoto: 'ఫోటో లేదు',
-      spiceCustomizableTag: 'కారం: తక్కువ / మధ్య / ఎక్కువ',
-      fixedRecipeTag: 'స్థిర రుచి',
       availableFresh: 'అందుబాటులో ఉంది',
       soldOut: 'స్టాక్ అయిపోయింది',
       edit: 'మార్చండి',

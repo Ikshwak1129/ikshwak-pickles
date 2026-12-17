@@ -5,7 +5,7 @@ export const DEFAULT_ADMIN_CATEGORIES = [
   'Mutton Pickle',
   'Seafood Pickles',
   'Veg Pickles',
-  'Pastes & Essentials',
+  'Pastes',
   'Others',
 ] as const;
 

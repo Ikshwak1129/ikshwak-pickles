@@ -25,7 +25,6 @@ export interface ProductFormSubmitData {
   price_500g: number;
   price_1kg: number;
   badge: string | null;
-  spice_customizable: boolean;
   imageFile: File | null;
 }
 
@@ -69,9 +68,6 @@ export function AdminProductForm({
   );
   const [badge, setBadge] = useState(
     initialProduct ? (initialProduct.badge ?? '') : 'Made Fresh on Order'
-  );
-  const [spiceCustomizable, setSpiceCustomizable] = useState(
-    initialProduct ? initialProduct.spice_customizable : true
   );
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [localPreviewUrl, setLocalPreviewUrl] = useState<string | null>(null);
@@ -141,7 +137,6 @@ export function AdminProductForm({
       price_500g: p500,
       price_1kg: p1kg,
       badge: badge.trim() || null,
-      spice_customizable: spiceCustomizable,
       imageFile,
     });
 
@@ -153,7 +148,6 @@ export function AdminProductForm({
       setPrice500g('');
       setPrice1kg('');
       setBadge('Made Fresh on Order');
-      setSpiceCustomizable(true);
       clearSelectedFile();
     }
   }
@@ -325,38 +319,22 @@ export function AdminProductForm({
         </div>
       </div>
 
-      {/* Highlight Badge & Spice Toggle */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
-        <div>
-          <label
-            htmlFor={`${baseId}-badge`}
-            className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#CFC4B4]"
-          >
-            {f.badgeLabel}
-          </label>
-          <input
-            id={`${baseId}-badge`}
-            type="text"
-            value={badge}
-            onChange={(e) => setBadge(e.target.value)}
-            placeholder={f.badgeDefault}
-            className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#0F0C0A] px-3.5 py-2.5 text-sm text-[#F7F2E9] placeholder:text-[#7E7469] focus:border-[#D4AF37] focus:outline-none"
-          />
-        </div>
-
+      {/* Highlight Badge */}
+      <div>
         <label
-          htmlFor={`${baseId}-spice`}
-          className="flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-[#D4AF37]/25 bg-[#0F0C0A] px-3.5 py-2.5 text-sm text-[#F7F2E9]"
+          htmlFor={`${baseId}-badge`}
+          className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#CFC4B4]"
         >
-          <input
-            id={`${baseId}-spice`}
-            type="checkbox"
-            checked={spiceCustomizable}
-            onChange={(e) => setSpiceCustomizable(e.target.checked)}
-            className="h-4 w-4 shrink-0 accent-[#D4AF37]"
-          />
-          <span>{f.allowSpiceLabel}</span>
+          {f.badgeLabel}
         </label>
+        <input
+          id={`${baseId}-badge`}
+          type="text"
+          value={badge}
+          onChange={(e) => setBadge(e.target.value)}
+          placeholder={f.badgeDefault}
+          className="min-h-[44px] w-full rounded-xl border border-[#D4AF37]/25 bg-[#0F0C0A] px-3.5 py-2.5 text-sm text-[#F7F2E9] placeholder:text-[#7E7469] focus:border-[#D4AF37] focus:outline-none"
+        />
       </div>
 
       {/* Photo Upload Picker + Live Thumbnail Preview */}

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Image from 'next/image';
 import {
   CheckCircle2,
-  Flame,
   Pencil,
   Sparkles,
   Trash2,
@@ -93,12 +92,6 @@ export function AdminProductCard({
                 {product.badge}
               </span>
             ) : null}
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#D4AF37]/15 bg-[#0F0C0A] px-2.5 py-0.5 text-[11px] text-[#CFC4B4]">
-              <Flame className="h-3 w-3 text-[#D4AF37]" />
-              {product.spice_customizable
-                ? a.spiceCustomizableTag
-                : a.fixedRecipeTag}
-            </span>
           </div>
 
           <h3 className="mt-2 font-serif text-2xl font-semibold leading-snug text-[#F7F2E9]">
