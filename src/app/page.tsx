@@ -29,7 +29,6 @@ import { InquiryBagDrawer } from '@/components/InquiryBagDrawer';
 
 export default function HomePage() {
   const { lang, t } = useLanguage();
-  const [logoSrc, setLogoSrc] = useState<'/logo.png' | '/logo.svg'>('/logo.png');
   const [products, setProducts] = useState<Product[]>(
     isSupabaseConfigured ? [] : FALLBACK_PRODUCTS
   );
@@ -157,16 +156,11 @@ export default function HomePage() {
           <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-[#D4AF37]/40 bg-[#181310] sm:h-10 sm:w-10">
               <Image
-                src={logoSrc}
+                src="/logo.png"
                 alt="Ikshwak Pickles logo"
                 width={40}
                 height={40}
                 unoptimized
-                onError={() => {
-                  if (logoSrc !== '/logo.svg') {
-                    setLogoSrc('/logo.svg');
-                  }
-                }}
                 className="h-full w-full object-cover"
               />
             </div>
