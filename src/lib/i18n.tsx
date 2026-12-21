@@ -71,6 +71,7 @@ export interface TranslationDictionary {
     orderOnWhatsapp: string;
     promiseEyebrow: string;
     promiseHeading: string;
+    aboutDescription: string;
     pillars: {
       madeFreshTitle: string;
       madeFreshDesc: string;
@@ -202,8 +203,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       packSizeLabel: 'Pack Size',
       addToBag: 'Add to Bag',
       orderOnWhatsapp: 'Order on WhatsApp',
-      promiseEyebrow: 'The Ikshwak Standard',
+      promiseEyebrow: 'About Us & The Ikshwak Standard',
       promiseHeading: 'Crafted Like Family Kitchen Heritage',
+      aboutDescription:
+        'At Ikshwak Foods (Ikshwak Pickles), every batch is prepared fresh on order in our Hyderabad home kitchen using traditional recipes, zero artificial colors or preservatives, and convenient direct WhatsApp ordering.',
       pillars: {
         madeFreshTitle: 'Made Fresh on Order',
         madeFreshDesc:
@@ -217,7 +220,7 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       footerLocation: 'Hyderabad, Telangana • Bulk & Retail Orders Available',
       footerWhatsappOrder: 'Order on WhatsApp',
-      footerCopyright: '© Ikshwak Pickles. 100% Homemade • Hyderabad.',
+      footerCopyright: '© 2026 Ikshwak Foods. All Rights Reserved.',
       bag: {
         title: 'Inquiry Bag',
         emptyShort: 'No jars selected yet',
@@ -345,8 +348,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       packSizeLabel: 'ప్యాక్ పరిమాణం',
       addToBag: 'బ్యాగ్‌లో వేయండి',
       orderOnWhatsapp: 'వాట్సాప్‌లో ఆర్డర్ చేయండి',
-      promiseEyebrow: 'ఇక్ష్వాక్ నాణ్యత ప్రమాణం',
+      promiseEyebrow: 'మా గురించి & ఇక్ష్వాక్ నాణ్యత ప్రమాణం',
       promiseHeading: 'ఇంటి వంట సంప్రదాయంతో తయారీ',
+      aboutDescription:
+        'ఇక్ష్వాక్ ఫుడ్స్ (ఇక్ష్వాక్ పికిల్స్) లో ప్రతి బ్యాచ్ హైదరాబాద్‌లోని మా ఇంటి వంటగదిలో సంప్రదాయ వంటకాలతో, కృత్రిమ రంగులు లేదా ప్రిజర్వేటివ్స్ లేకుండా ఆర్డర్‌పై తాజాగా తయారు చేయబడుతుంది — సులభంగా వాట్సాప్‌లో ఆర్డర్ చేయవచ్చు.',
       pillars: {
         madeFreshTitle: 'ఆర్డర్‌పై తాజాగా తయారీ',
         madeFreshDesc:
@@ -360,7 +365,8 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       footerLocation: 'హైదరాబాద్, తెలంగాణ • బల్క్ & రిటైల్ ఆర్డర్లు అందుబాటులో ఉన్నాయి',
       footerWhatsappOrder: 'వాట్సాప్‌లో ఆర్డర్ చేయండి',
-      footerCopyright: '© ఇక్ష్వాక్ పికిల్స్. 100% ఇంట్లో తయారు • హైదరాబాద్.',
+      footerCopyright:
+        '© 2026 ఇక్ష్వాక్ ఫుడ్స్ (Ikshwak Foods). సర్వ హక్కులు ప్రత్యేకించబడినవి.',
       bag: {
         title: 'ఆర్డర్ బ్యాగ్',
         emptyShort: 'ఇంకా ఏవీ ఎంచుకోలేదు',

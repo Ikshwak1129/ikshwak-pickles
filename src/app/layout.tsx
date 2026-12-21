@@ -2,10 +2,48 @@ import type { Metadata } from "next";
 import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
+const SITE_URL = "https://ikshwakfoods.com";
+const SITE_TITLE =
+  "Ikshwak Foods | Homemade Pickles & Kitchen Pastes in Hyderabad";
+const SITE_DESCRIPTION =
+  "Shop authentic homemade Telugu non-veg pickles and pure ginger garlic paste from Ikshwak Foods (Ikshwak Pickles). Fresh batches, zero preservatives, easy WhatsApp ordering.";
+
 export const metadata: Metadata = {
-  title: "Ikshwak Pickles | Artisanal Homemade Pickles & Pastes",
-  description:
-    "100% homemade non-veg pickles and pure kitchen pastes made fresh on order in Hyderabad, Telangana.",
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "https://ikshwakfoods.com",
+  },
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    siteName: "Ikshwak Foods",
+    type: "website",
+    images: [
+      {
+        url: "/logo.png",
+        width: 1254,
+        height: 1254,
+        alt: "Ikshwak Foods Logo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/logo.png"],
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Ikshwak Foods",
+  alternateName: "Ikshwak Pickles",
+  url: "https://ikshwakfoods.com/",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -26,6 +64,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-screen bg-[#0F0C0A] text-[#F7F2E9] antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

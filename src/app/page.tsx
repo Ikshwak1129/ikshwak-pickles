@@ -370,13 +370,16 @@ export default function HomePage() {
           className="border-y border-[#D4AF37]/15 bg-[#130F0C]"
         >
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-            <div className="mx-auto max-w-2xl text-center">
+            <div className="mx-auto max-w-3xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D4AF37]">
                 {s.promiseEyebrow}
               </p>
               <h2 className="mt-2 font-serif text-[2rem] font-semibold leading-tight tracking-tight text-[#F7F2E9] sm:text-4xl">
                 {s.promiseHeading}
               </h2>
+              <p className="mt-4 text-sm leading-relaxed text-[#CFC4B4] sm:text-base">
+                {s.aboutDescription}
+              </p>
             </div>
 
             <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
